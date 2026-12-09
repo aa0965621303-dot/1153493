@@ -1,219 +1,148 @@
 <!DOCTYPE html>
-
 <html lang="zh-Hant">
-
 <head>
-
     <meta charset="UTF-8">
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>認識我 × 共同興趣 × 合作邀請</title>
-     <link rel="stylesheet" href="style.css"><!--11/18 授課新增-->
-
-    <link rel="stylesheet" href="form.css"><!--11/18 授課新增-->
-    
-
-    <script src="script.js" defer></script>
-
+    <title>認識我 · 自我介紹回饋</title>
+    <link rel="stylesheet" href="css/form.css">
 </head>
-
 <body>
 
-
-
-    <!-- 頂部導覽列 -->
-
     <nav class="navbar">
-
-        <a href="me.html">🏠 自我介紹</a>
-
-        <a href="timetable.html">📅 班級課表</a>
-
-        <a href="form.html">🤝 認識與合作</a>
-
-        <a href="gallery.html">📸 學生相簿集</a>
-
+        <div class="nav-inner">
+            <a href="index.html">首頁</a>
+            <a href="table.html">班級課表</a>
+            <a href="form.html" class="active">興趣問卷</a>
+            <a href="gallery.html">我的相簿</a>
+            <a href="travel.html">台灣美景</a>
+        </div>
     </nav>
 
+    <div class="container">
+        <h1>認識我 · 自我介紹回饋</h1>
+        <p class="subtitle">看完我的自我介紹後，歡迎留下你的想法，或讓我更認識你！</p>
 
+        <form id="introForm" action="#" method="post" autocomplete="on">
 
-    <div class="container fade-in">
-
-        <header class="form-header">
-
-            <h1>認識我 × 共同興趣 × 合作邀請</h1>
-
-            <p class="subtitle">看完了我的自我介紹嗎？填寫這份小表單，測看看我們的興趣契合度，或是留下你的合作想法吧！</p>
-
-        </header>
-
-
-
-        <form id="introForm" action="http://10.3.41.56/submit.php" method="post" name="interestCollabForm" 
-
-              enctype="multipart/form-data" autocomplete="on">
-
-
-
-            <fieldset class="card">
-
-                <legend>① 認識一下（基本資料）</legend>
-
-                
+            <!-- ① 你是誰 -->
+            <fieldset>
+                <legend>① 你是誰</legend>
 
                 <div class="form-group">
-
-                    <label for="fullname" class="required">您的姓名 / 暱稱</label>
-
-                    <input type="text" id="fullname" name="fullname" placeholder="eg.大明" required >
-
+                    <label for="fullname" class="required">你的名字 / 暱稱</label>
+                    <input type="text" id="fullname" name="fullname"
+                           placeholder="請輸入名字或暱稱" required maxlength="20">
                 </div>
 
-
-
                 <div class="form-group">
-
-                    <label for="email" class="required">聯絡 Email</label>
-
-                    <input type="email" id="email" name="email" placeholder="eg.xxx.@com.tw" required>
-
-                </div>
-
-
-
-                <div class="form-group">
-
-                    <label for="phone">手機號碼（選填）</label>
-
-                    <input type="tel" id="phone" pattern="09/d{2}-/d{6}" name="phone" placeholder="eg.09xx-xxxxxx" required  >
-
-                </div>
-
-
-
-                <div class="form-group">
-
-                    <label for="identity">您目前的身份</label>
-
-                    <select id="identity" name="identity">
-
-                        <option value="">請選擇您的身份</option>
-
-                         <option value="同校同學 / 學長姐">同校同學 / 學長姐</option>
-
-                        <option value="學生">他校學生</option>
-
+                    <label for="relation" class="required">你和我的關係是？</label>
+                    <select id="relation" name="relation" required>
+                        <option value="">請選擇</option>
+                        <option value="classmate">同學</option>
+                        <option value="friend">朋友</option>
+                        <option value="teacher">老師</option>
+                        <option value="family">家人 / 親戚</option>
+                        <option value="netfriend">網友</option>
+                        <option value="other">其他</option>
                     </select>
-
                 </div>
 
-
-
-                
-
+                <div class="form-group">
+                    <label for="email">Email（選填，方便我回覆你）</label>
+                    <input type="email" id="email" name="email"
+                           placeholder="example@gmail.com">
+                </div>
             </fieldset>
 
-
-
-            <fieldset class="card">
-
-                <legend>② 我們的共同興趣（測測契合度）</legend>
-
-                
+            <!-- ② 關於我的自我介紹 -->
+            <fieldset>
+                <legend>② 關於我的自我介紹</legend>
 
                 <div class="form-group">
-
-                    <label>以下哪些也是您的興趣？（可複選，系統將自動計算契合度！）</label>
-
+                    <label class="required">你最有印象的部分是？</label>
                     <div class="checkbox-group">
-
-                        <label><input type="checkbox" name="hobbies[]" value="手沖咖啡"> ☕ 手沖咖啡與跑咖</label>
-
-                        <label><input type="checkbox" name="hobbies[]" value="程式開發"> 💻 寫程式 / 網頁設計</label>
-
-                        <label><input type="checkbox" name="hobbies[]" value="黑客松"> 🚀 參加黑客松 / 技術社群</label>
-
-                        <label><input type="checkbox" name="hobbies[]" value="日常攝影"> 📷 戶外散步與日常攝影</label>
-
-                        <label><input type="checkbox" name="hobbies[]" value="閱讀學習"> 📚 閱讀與跨領域學習</label>
-
+                        <label><input type="checkbox" name="impression[]" value="關於我"> 關於我</label>
+                        <label><input type="checkbox" name="impression[]" value="學歷"> 學歷</label>
+                        <label><input type="checkbox" name="impression[]" value="經歷"> 工作經歷</label>
+                        <label><input type="checkbox" name="impression[]" value="興趣"> 興趣</label>
+                        <label><input type="checkbox" name="impression[]" value="影片"> 影片</label>
+                        <label><input type="checkbox" name="impression[]" value="音樂"> 音樂</label>
+                        <label><input type="checkbox" name="impression[]" value="相簿"> 相簿</label>
+                        <label><input type="checkbox" name="impression[]" value="課表"> 班級課表</label>
                     </div>
-
                 </div>
 
-
-
                 <div class="form-group">
-
-                    <label for="favTopic">最想跟我聊哪個話題？</label>
-
-                    <input type="text" id="favTopic" name="favTopic" placeholder="例如：嘉義哪家咖啡廳好喝、網頁排版技巧...">
-
-                </div>
-
-            </fieldset>
-
-
-
-            <fieldset class="card">
-
-                <legend>③ 交流目的與合作邀請</legend>
-
-
-
-                <div class="form-group">
-
-                    <label class="required">您填寫這份表單的主要目的是？</label>
-
+                    <label class="required">整體給幾分？</label>
                     <div class="radio-group">
-
-                        <label><input type="radio" name="purpose" value="想認識有共同興趣的朋友" required> 👋 想認識有共同興趣的朋友</label>
-
-                        <label><input type="radio" name="purpose" value="有合作 / 接案需求"> 🤝 有合作 / 專案開發需求</label>
-
-                        <label><input type="radio" name="purpose" value="想索取完整履歷或作品集"> 📄 想索取完整履歷或作品集</label>
-
-                        <label><input type="radio" name="purpose" value="單純路過打招呼"> ✨ 單純路過留言打招呼</label>
-
+                        <label><input type="radio" name="score" value="5" required> ⭐⭐⭐⭐⭐ 很棒</label>
+                        <label><input type="radio" name="score" value="4"> ⭐⭐⭐⭐ 不錯</label>
+                        <label><input type="radio" name="score" value="3"> ⭐⭐⭐ 普通</label>
+                        <label><input type="radio" name="score" value="2"> ⭐⭐ 還好</label>
+                        <label><input type="radio" name="score" value="1"> ⭐ 需加油</label>
                     </div>
-
-                </div>
-                 <div class="form-group">
-
-                    <label class="message">訪客留言/廠商活動規劃</label>
-
-                    <textarea rows="4" name="message" id="message" placeholder="留言內容....."> </textarea>
-
                 </div>
 
+                <div class="form-group">
+                    <label for="likeMost">你最喜歡哪一段介紹？</label>
+                    <textarea id="likeMost" name="likeMost" rows="3"
+                              placeholder="例如：最喜歡興趣那一段，感覺很真實…"></textarea>
+                </div>
 
-
-                
-
-               
-
+                <div class="form-group">
+                    <label for="suggest">有什麼建議或想知道更多的地方？</label>
+                    <textarea id="suggest" name="suggest" rows="3"
+                              placeholder="例如：希望多介紹一下專長、或加上更多生活照片…"></textarea>
+                </div>
             </fieldset>
 
+            <!-- ③ 讓我更認識你 -->
+            <fieldset>
+                <legend>③ 讓我更認識你</legend>
 
+                <div class="form-group">
+                    <label>我們可能有的共同興趣（可複選）</label>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" name="common[]" value="咖啡"> 咖啡</label>
+                        <label><input type="checkbox" name="common[]" value="程式設計"> 程式設計</label>
+                        <label><input type="checkbox" name="common[]" value="閱讀"> 閱讀</label>
+                        <label><input type="checkbox" name="common[]" value="攝影"> 攝影</label>
+                        <label><input type="checkbox" name="common[]" value="旅遊"> 旅遊</label>
+                        <label><input type="checkbox" name="common[]" value="音樂"> 音樂</label>
+                        <label><input type="checkbox" name="common[]" value="運動"> 運動</label>
+                        <label><input type="checkbox" name="common[]" value="遊戲"> 遊戲</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="aboutYou">簡單介紹一下你自己吧！</label>
+                    <textarea id="aboutYou" name="aboutYou" rows="4"
+                              placeholder="例如：我也是嘉義大學的學生，平常喜歡…"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="required">之後可以再聯絡嗎？</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="contactOk" value="可以" required> 可以</label>
+                        <label><input type="radio" name="contactOk" value="先不用"> 先不用</label>
+                    </div>
+                </div>
+            </fieldset>
 
             <div class="btn-group">
-
-                <input type="submit" value="🚀 送出並查看契合度" class="btn-submit">
-                 <input type="reset" value="重設表單" class="btn-reset">
-
+                <input type="submit" value="送出回饋">
+                <input type="reset" value="清除重填">
             </div>
-
         </form>
-
-
-
-        
-
     </div>
 
-
+    <script>
+        document.getElementById('introForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('fullname').value || '你';
+            alert('謝謝 ' + name + ' 的回饋！\n\n（目前是前端示範模式）\n若要真正收集資料，可改接 Formspree 或 Google 表單。');
+        });
+    </script>
 
 </body>
-
 </html>
